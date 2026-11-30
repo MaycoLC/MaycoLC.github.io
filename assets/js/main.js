@@ -380,6 +380,174 @@
     });
   });
 
+  // ---------- Desarrollo Web: título letra por letra ----------
+  safe("split", function () {
+    if (reduceMotion) return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-split]"), function (el) {
+      var text = el.textContent.trim(), i = 0;
+      el.setAttribute("aria-label", text);
+      el.textContent = "";
+      text.split(" ").forEach(function (word, wi, arr) {
+        var w = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden", "true");
+        word.split("").forEach(function (c) {
+          var s = document.createElement("span"); s.className = "ch"; s.textContent = c;
+          s.style.setProperty("--i", i++); w.appendChild(s);
+        });
+        el.appendChild(w);
+        if (wi < arr.length - 1) el.appendChild(document.createTextNode(" "));
+      });
+    });
+  });
+
+  // ---------- Desarrollo Web: recorrido de la demo dentro del marco ----------
+  // Cada sección es un punto (en píxeles de la captura original) de una "página" (inicio o panel).
+  // El recorrido va solo de sección en sección; si la persona desplaza la pantalla, toca una sección
+  // o pausa, el recorrido se detiene y se puede reanudar con el botón.
+  safe("case", function () {
+    var box = document.querySelector("[data-case]");
+    if (!box) return;
+    var tabs = Array.prototype.slice.call(box.querySelectorAll("[data-step]"));
+    var caps = Array.prototype.slice.call(box.querySelectorAll("[data-cap]"));
+    var playBtn = box.querySelector("[data-play]");
+    var urlEl = box.querySelector("[data-url]");
+    var modeBtns = Array.prototype.slice.call(box.querySelectorAll("[data-mode]"));
+    if (!tabs.length) return;
+
+    var DWELL = 6000, MOVE = 1100;
+    box.style.setProperty("--case-time", DWELL + "ms");
+    var phoneOk = !!box.querySelector('[data-device="phone"] .device__screen');
+    var mode = phoneOk && window.matchMedia("(max-width: 600px)").matches ? "phone" : "desk";
+    var cur = 0, playing = !reduceMotion, visible = false, timer = null, anim = null, auto = false;
+
+    function device() { return box.querySelector('[data-device="' + mode + '"]'); }
+    function screenFor(page) { return device().querySelector('.device__screen[data-page="' + page + '"]'); }
+    function target(i) {
+      var t = tabs[i], sc = screenFor(t.getAttribute("data-page"));
+      var img = sc.querySelector("img");
+      var natural = +img.getAttribute("width") || img.naturalWidth || 1;
+      var at = +t.getAttribute(mode === "phone" ? "data-at-m" : "data-at") || 0;
+      var y = at * (img.clientWidth / natural);
+      return { sc: sc, y: Math.max(0, Math.min(y, sc.scrollHeight - sc.clientHeight)) };
+    }
+    function mark(i) {
+      cur = i;
+      tabs.forEach(function (t, k) { if (k === i) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+      var key = tabs[i].getAttribute("data-step");
+      caps.forEach(function (c) { c.hidden = c.getAttribute("data-cap") !== key; });
+      if (urlEl) urlEl.textContent = tabs[i].getAttribute("data-path");
+      var bar = tabs[i].parentElement;
+      if (bar.scrollWidth > bar.clientWidth + 4) bar.scrollTo({ left: tabs[i].offsetLeft - 16, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    function showPage(page) {
+      Array.prototype.forEach.call(box.querySelectorAll("[data-device] .device__screen"), function (s) {
+        s.hidden = s.getAttribute("data-page") !== page;
+      });
+    }
+    function scrollTo(sc, y, instant) {
+      if (anim) cancelAnimationFrame(anim);
+      var from = sc.scrollTop, d = y - from;
+      if (instant || reduceMotion || Math.abs(d) < 2) { auto = true; sc.scrollTop = y; requestAnimationFrame(function () { auto = false; }); return; }
+      var t0 = null;
+      auto = true;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / MOVE);
+        var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        sc.scrollTop = from + d * e;
+        if (p < 1) anim = requestAnimationFrame(step); else { anim = null; requestAnimationFrame(function () { auto = false; }); }
+      }
+      anim = requestAnimationFrame(step);
+    }
+    function go(i, instant) {
+      i = (i + tabs.length) % tabs.length;
+      var prevPage = tabs[cur].getAttribute("data-page");
+      mark(i);
+      var page = tabs[i].getAttribute("data-page");
+      showPage(page);
+      var tg = target(i);
+      // al entrar a otra página se empieza desde arriba
+      if (page !== prevPage) { tg.sc.scrollTop = 0; }
+      scrollTo(tg.sc, tg.y, instant);
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      box.classList.remove("is-playing");
+      if (!playing || !visible) return;
+      void box.offsetWidth;
+      box.classList.add("is-playing");
+      timer = setTimeout(function () { go(cur + 1); }, DWELL);
+    }
+    function setPlaying(on) {
+      playing = on;
+      if (playBtn) {
+        playBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        playBtn.querySelector("span").textContent = playBtn.getAttribute(on ? "data-l-pause" : "data-l-play");
+      }
+      if (!on && anim) { cancelAnimationFrame(anim); anim = null; auto = false; }
+      schedule();
+    }
+    function setMode(m) {
+      if (m === mode) return;
+      mode = m;
+      modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+      Array.prototype.forEach.call(box.querySelectorAll("[data-device]"), function (d) { d.hidden = d.getAttribute("data-device") !== m; });
+      showPage(tabs[cur].getAttribute("data-page"));
+      var tg = target(cur); scrollTo(tg.sc, tg.y, true);
+      schedule();
+    }
+
+    box.classList.add("js");
+    if (playBtn) { playBtn.hidden = false; playBtn.addEventListener("click", function () { setPlaying(!playing); }); }
+    modeBtns.forEach(function (b) { b.addEventListener("click", function () { if (!b.disabled) setMode(b.getAttribute("data-mode")); }); });
+    tabs.forEach(function (t, i) { t.addEventListener("click", function () { setPlaying(false); go(i); }); });
+
+    // la persona toma el control al desplazar la pantalla
+    Array.prototype.forEach.call(box.querySelectorAll(".device__screen"), function (sc) {
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) {
+        sc.addEventListener(ev, function () { if (playing) setPlaying(false); }, { passive: true });
+      });
+      // la sección marcada sigue a lo que se ve en pantalla
+      sc.addEventListener("scroll", function () {
+        if (auto || sc.hidden) return;
+        var page = sc.getAttribute("data-page"), best = cur;
+        var img = sc.querySelector("img"), k = img.clientWidth / (+img.getAttribute("width") || 1);
+        var probe = sc.scrollTop + sc.clientHeight * 0.35;
+        if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) probe = Infinity;
+        tabs.forEach(function (t, i) {
+          if (t.getAttribute("data-page") !== page) return;
+          var at = (+t.getAttribute(mode === "phone" ? "data-at-m" : "data-at") || 0) * k;
+          if (at <= probe) best = i;
+        });
+        if (best !== cur) mark(best);
+      }, { passive: true });
+    });
+
+    if (mode !== "desk") { var m = mode; mode = "desk"; setMode(m); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; schedule(); }, { threshold: 0.4 })
+        .observe(box.querySelector(".case__devices"));
+    }
+    setPlaying(playing);
+    mark(0);
+  });
+
+  // ---------- Desarrollo Web: copiar el código de un color ----------
+  safe("swatches", function () {
+    var list = document.querySelector(".swatches");
+    if (!list || !navigator.clipboard || !window.isSecureContext) return;
+    var hint = document.querySelector("[data-copyhint]");
+    if (hint) hint.hidden = false;
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest(".swatch"); if (!b) return;
+      var code = b.querySelector("code"), hex = b.getAttribute("data-copy");
+      navigator.clipboard.writeText(hex).then(function () {
+        b.classList.add("is-copied"); code.textContent = list.getAttribute("data-copied");
+        setTimeout(function () { b.classList.remove("is-copied"); code.textContent = hex; }, 1400);
+      });
+    });
+  });
+
   // ---------- Año del pie ----------
   safe("year", function () {
     var y = document.querySelector("[data-year]");

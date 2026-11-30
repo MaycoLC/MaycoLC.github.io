@@ -41,7 +41,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261127d">
+  <!-- Solo para la muestra tipográfica de Desarrollo Web (descarga únicamente estas letras) -->
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap&amp;text=AaBCDEFGHIJbcdefghij0123456789%20FrauncesFigtree" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261130b">
 
   <script type="application/ld+json">
   {
@@ -137,6 +139,7 @@
       <nav class="nav" id="nav" aria-label="Secciones">
         <a href="#inicio" data-top>Inicio</a>
         <a href="#proyectos">Proyectos</a>
+        <a href="#web">Desarrollo Web</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#habilidades">Habilidades</a>
         <a href="#contacto">Contacto</a>
@@ -306,6 +309,95 @@
           y el código en <a href="https://github.com/MaycoLC" target="_blank" rel="noopener">GitHub</a>.
           ¿Te interesa mi trabajo? <a href="#contacto">Escribime</a>.
         </p>
+      </div>
+    </section>
+
+
+
+
+    <!-- ============ DESARROLLO WEB ============ -->
+    <!-- Las capturas están en assets/img/web/. Nombre, logo, códigos y datos de contacto del cliente están reemplazados por genéricos. -->
+    <section class="section section--web" id="web" aria-labelledby="t-web">
+      <div class="wrap">
+        <div class="section__head" data-reveal>
+          <h2 id="t-web">Desarrollo Web</h2>
+          <p>Sitios a medida para negocios: claros para quien los visita y fáciles de actualizar para quien los administra.</p>
+        </div>
+
+        <article class="case" data-case data-reveal aria-labelledby="t-case-inmo">
+          <header class="case__head">
+            <p class="case__kicker"><span>Inmobiliaria</span><span class="case__sep" aria-hidden="true"></span><span>2026</span><span class="case__badge">Demo</span></p>
+            <h3 class="case__title" id="t-case-inmo" data-split>Sitio para Inmobiliaria</h3>
+            <p class="case__lead">Catálogo de propiedades en venta y alquiler con buscador, tarjetas con fotos y precios, contacto directo por WhatsApp y un panel privado para que la inmobiliaria cargue y edite sus propiedades por su cuenta.</p>
+          </header>
+
+          <div class="case__stage">
+            <nav class="case__tabs" aria-label="Secciones de la demo">
+              <button class="case__tab" type="button" data-step="inicio" data-page="home" data-at="0" data-at-m="0" data-path="/" aria-current="true"><span class="case__num">01</span><span>Inicio</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="propiedades" data-page="home" data-at="668" data-at-m="0" data-path="/#propiedades"><span class="case__num">02</span><span>Propiedades</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="servicios" data-page="home" data-at="1888" data-at-m="0" data-path="/#servicios"><span class="case__num">03</span><span>Servicios</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="nosotros" data-page="home" data-at="2318" data-at-m="0" data-path="/#nosotros"><span class="case__num">04</span><span>Quiénes somos</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="contacto" data-page="home" data-at="2748" data-at-m="0" data-path="/#contacto"><span class="case__num">05</span><span>Contacto</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab case__tab--admin" type="button" data-step="panel" data-page="admin" data-at="0" data-at-m="0" data-path="/admin"><span class="case__num">06</span><span>Panel de administración</span><i class="case__prog" aria-hidden="true"></i></button>
+            </nav>
+            <div class="case__view">
+              <div class="case__controls">
+                <div class="seg" role="group" aria-label="Vista" data-modes>
+                  <button type="button" data-mode="desk" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg><span>Compu</span></button>
+                  <button type="button" data-mode="phone" aria-pressed="false" disabled title="Pronto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Celular</span><small>Pronto</small></button>
+                </div>
+                <button type="button" class="case__play" data-play data-l-pause="Pausar recorrido" data-l-play="Reanudar recorrido" hidden><svg class="ico ico--sm case__icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><svg class="ico ico--sm case__icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg><span>Pausar recorrido</span></button>
+              </div>
+              <div class="case__devices">
+                <div class="device device--browser" data-device="desk">
+                  <div class="device__bar" aria-hidden="true"><i></i><i></i><i></i><span class="device__url">tuinmobiliaria.com.ar<b data-url>/</b></span></div>
+                  <div class="device__screen" data-page="home" tabindex="0" aria-label="Página de inicio completa del sitio de la inmobiliaria. Se puede desplazar dentro del marco."><img src="assets/img/web/inmo-home.jpg" alt="Página de inicio completa del sitio de la inmobiliaria. Se puede desplazar dentro del marco." width="1391" height="3459" decoding="async"></div>
+                    <div class="device__screen" data-page="admin" tabindex="0" aria-label="Panel de administración con el listado de propiedades." hidden><img src="assets/img/web/inmo-admin.jpg" alt="Panel de administración con el listado de propiedades." width="1295" height="900" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+              <p class="case__cap" data-cap="inicio"><strong>Inicio.</strong> Buscador por operación, tipo y zona, con una propiedad destacada a la vista.</p>
+              <p class="case__cap" data-cap="propiedades" hidden><strong>Propiedades.</strong> Tarjetas con foto, precio y datos clave, y acceso rápido por categoría: casas, departamentos, terrenos y campos.</p>
+              <p class="case__cap" data-cap="servicios" hidden><strong>Servicios.</strong> Qué ofrece la inmobiliaria, explicado en cuatro tarjetas simples.</p>
+              <p class="case__cap" data-cap="nosotros" hidden><strong>Quiénes somos.</strong> La historia y los valores de la inmobiliaria, para generar confianza antes del primer contacto.</p>
+              <p class="case__cap" data-cap="contacto" hidden><strong>Contacto.</strong> Llamado a escribir por WhatsApp o llamar, y un pie con todos los datos de la inmobiliaria.</p>
+              <p class="case__cap" data-cap="panel" hidden><strong>Panel de administración.</strong> Acceso privado para publicar, editar y destacar propiedades o dejarlas en borrador, con buscador y filtro por estado.</p>
+            </div>
+          </div>
+
+          <div class="ident">
+            <div class="ident__head">
+              <h4>Identidad visual</h4>
+              <p>Colores cálidos y una tipografía con serifa para transmitir cercanía y confianza.</p>
+            </div>
+            <ul class="swatches" data-copied="Copiado">
+              <li><button type="button" class="swatch" data-copy="#FB7709" style="--c:#FB7709"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Naranja</span><code>#FB7709</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#C2570A" style="--c:#C2570A"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Terracota</span><code>#C2570A</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#753500" style="--c:#753500"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Café</span><code>#753500</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#2B2118" style="--c:#2B2118"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Noche</span><code>#2B2118</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#ECE9E4" style="--c:#ECE9E4"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Arena</span><code>#ECE9E4</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#F7F5F2" style="--c:#F7F5F2"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Crema</span><code>#F7F5F2</code></button></li>
+            </ul>
+            <p class="ident__hint" data-copyhint hidden>Tocá un color para copiar su código.</p>
+            <div class="specimens">
+              <div class="specimen specimen--serif"><span class="specimen__aa" aria-hidden="true">Aa</span><div><p class="specimen__name">Fraunces</p><p class="specimen__use">Títulos</p><p class="specimen__abc" aria-hidden="true">ABCDEFGHIJ abcdefghij 0123456789</p></div></div>
+              <div class="specimen specimen--sans"><span class="specimen__aa" aria-hidden="true">Aa</span><div><p class="specimen__name">Figtree</p><p class="specimen__use">Textos</p><p class="specimen__abc" aria-hidden="true">ABCDEFGHIJ abcdefghij 0123456789</p></div></div>
+            </div>
+          </div>
+
+          <div class="case__foot">
+            <ul class="case__features" aria-label="Qué incluye">
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span><strong>Catálogo con filtros</strong> por operación, tipo y zona.</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><strong>Se adapta al celular</strong>, donde llega la mayoría de las consultas.</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span><strong>Contacto directo</strong> por WhatsApp y teléfono.</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><strong>Panel de administración</strong> con acceso privado para gestionar propiedades.</span></li>
+            </ul>
+            <div class="case__actions">
+              <!-- PENDIENTE: cuando exista la demo genérica, cambiar este <span> por <a class="btn btn--primary" href="URL_DE_LA_DEMO" target="_blank" rel="noopener"> -->
+              <span class="btn btn--primary is-soon" aria-disabled="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M6.5 6.3h.01M9 6.3h.01"/></svg>Ver demo<small>Próximamente</small></span>
+              <a class="btn btn--plain" href="#contacto">Quiero un sitio así</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -490,6 +582,6 @@
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=20261127d"></script>
+  <script defer src="assets/js/main.js?v=20261130b"></script>
 </body>
 </html>
