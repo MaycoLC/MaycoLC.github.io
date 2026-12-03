@@ -418,7 +418,7 @@
     box.style.setProperty("--case-time", DWELL + "ms");
     var phoneOk = !!box.querySelector('[data-device="phone"] .device__screen');
     var mode = phoneOk && window.matchMedia("(max-width: 600px)").matches ? "phone" : "desk";
-    var cur = 0, playing = !reduceMotion, visible = false, timer = null, anim = null, auto = false;
+    var cur = 0, playing = !reduceMotion, visible = false, near = false, timer = null, anim = null, auto = false;
 
     function device() { return box.querySelector('[data-device="' + mode + '"]'); }
     function screenFor(page) { return device().querySelector('.device__screen[data-page="' + page + '"]'); }
@@ -478,7 +478,7 @@
       if (!lp) { w.hidden = true; return; }
       w.hidden = false; fitLive();
       var f = w.querySelector("iframe");
-      if (!visible && !f.getAttribute("src")) return;   // se carga recién cuando la sección está a la vista
+      if (!near && !f.getAttribute("src")) return;   // se carga recién cuando la sección se acerca a la pantalla
       if (f.getAttribute("src") !== LIVE + lp) f.setAttribute("src", LIVE + lp);
     }
     if (LIVE && "ResizeObserver" in window) {
@@ -562,8 +562,12 @@
     });
 
     if (mode !== "desk") { var m = mode; mode = "desk"; setMode(m); }
+    if (!("IntersectionObserver" in window)) near = true;
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) syncLive(cur); schedule(); }, { threshold: 0.4 })
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; schedule(); }, { threshold: 0.4 })
+        .observe(box.querySelector(".case__devices"));
+      // la demo en vivo se carga apenas el marco se acerca, aunque el celular no entre entero en pantalla
+      new IntersectionObserver(function (en) { if (en[0].isIntersecting && !near) { near = true; syncLive(cur); } }, { rootMargin: "300px 0px" })
         .observe(box.querySelector(".case__devices"));
     }
     setPlaying(playing);

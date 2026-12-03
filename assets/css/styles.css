@@ -261,7 +261,7 @@ table { border-collapse: collapse; }
 /* ---------- Secciones ---------- */
 .section { padding: clamp(64px, 9vw, 120px) 0; }
 .section--tint { background: var(--tint); border-top: 1px solid var(--grid); border-bottom: 1px solid var(--grid); }
-.section__head { margin-bottom: clamp(28px, 4vw, 48px); max-width: 880px; }
+.section__head { margin-bottom: clamp(28px, 4vw, 48px); max-width: 900px; }
 .section__head h2 { font-size: clamp(30px, 3.8vw, 44px); font-stretch: 108%; letter-spacing: -0.02em; }
 .section__head p { color: var(--ink-2); margin-top: 12px; font-size: 18px; }
 
