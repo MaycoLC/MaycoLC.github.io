@@ -1242,3 +1242,12 @@ html.has-modal { overflow: hidden; }
 
 /* Hoja: columna A un poco más angosta para que "Carrera" entre en una línea con Dongle */
 @media (min-width: 961px) { .sheet__table thead th:nth-child(2) { width: 25%; } }
+
+/* Desarrollo Web: demo en vivo dentro de los marcos (iframe a tamaño real, escalado por JS) */
+.device { position: relative; }
+.device__live { position: absolute; left: 0; right: 0; bottom: 0; top: 38px; overflow: hidden; background: #f7f5f2; }
+.device__live[hidden] { display: none; }
+.device__live iframe { display: block; border: 0; transform-origin: 0 0; background: #f7f5f2; }
+.device--phone .device__live { inset: 46px 10px 10px; border-radius: 0 0 32px 32px; }
+.device--phone, .device__notch { background: #10170e; }
+@media (max-width: 600px) { .device--browser .device__live { top: 28px; } }

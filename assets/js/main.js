@@ -425,6 +425,7 @@
     function target(i) {
       var t = tabs[i], sc = screenFor(t.getAttribute("data-page"));
       var img = sc.querySelector("img");
+      if (!img) return { sc: sc, y: 0 };
       var natural = +img.getAttribute("width") || img.naturalWidth || 1;
       var at = +t.getAttribute(mode === "phone" ? "data-at-m" : "data-at") || 0;
       var y = at * (img.clientWidth / natural);
@@ -459,6 +460,38 @@
       }
       anim = requestAnimationFrame(step);
     }
+    // Demo en vivo: un iframe por dispositivo, a tamaño real (1280 / 390 px) y escalado al marco.
+    // Las pestañas del sitio público mueven el iframe con su ancla; el panel sigue siendo captura.
+    var LIVE = (box.getAttribute("data-live") || "").replace(/\/$/, "");
+    var LIVE_W = { desk: 1280, phone: 390 };
+    function liveWrap(m) { return box.querySelector('[data-device="' + (m || mode) + '"] .device__live'); }
+    function fitLive(m) {
+      var w = liveWrap(m); if (!w || w.hidden) return;
+      var f = w.querySelector("iframe"), base = LIVE_W[m || mode], k = w.clientWidth / base;
+      if (!k) return;
+      f.style.width = base + "px"; f.style.height = (w.clientHeight / k) + "px"; f.style.transform = "scale(" + k + ")";
+    }
+    function syncLive(i) {
+      var w = liveWrap(); if (!LIVE || !w) return;
+      var lp = tabs[i].getAttribute("data-live-path");
+      Array.prototype.forEach.call(box.querySelectorAll(".device__live"), function (x) { if (x !== w) x.hidden = true; });
+      if (!lp) { w.hidden = true; return; }
+      w.hidden = false; fitLive();
+      var f = w.querySelector("iframe");
+      if (!visible && !f.getAttribute("src")) return;   // se carga recién cuando la sección está a la vista
+      if (f.getAttribute("src") !== LIVE + lp) f.setAttribute("src", LIVE + lp);
+    }
+    if (LIVE && "ResizeObserver" in window) {
+      new ResizeObserver(function () { fitLive("desk"); fitLive("phone"); }).observe(box.querySelector(".case__devices"));
+    }
+    // si la persona entra a usar la demo, el recorrido automático se detiene
+    window.addEventListener("blur", function () {
+      setTimeout(function () {
+        var a = document.activeElement;
+        if (a && a.tagName === "IFRAME" && box.contains(a) && playing) setPlaying(false);
+      }, 0);
+    });
+
     function go(i, instant) {
       i = (i + tabs.length) % tabs.length;
       var prevPage = tabs[cur].getAttribute("data-page");
@@ -469,6 +502,7 @@
       // al entrar a otra página se empieza desde arriba
       if (page !== prevPage) { tg.sc.scrollTop = 0; }
       scrollTo(tg.sc, tg.y, instant);
+      syncLive(i);
       schedule();
     }
     function schedule() {
@@ -495,6 +529,7 @@
       Array.prototype.forEach.call(box.querySelectorAll("[data-device]"), function (d) { d.hidden = d.getAttribute("data-device") !== m; });
       showPage(tabs[cur].getAttribute("data-page"));
       var tg = target(cur); scrollTo(tg.sc, tg.y, true);
+      syncLive(cur);
       schedule();
     }
 
@@ -512,7 +547,9 @@
       sc.addEventListener("scroll", function () {
         if (auto || sc.hidden) return;
         var page = sc.getAttribute("data-page"), best = cur;
-        var img = sc.querySelector("img"), k = img.clientWidth / (+img.getAttribute("width") || 1);
+        var img = sc.querySelector("img");
+        if (!img) return;
+        var k = img.clientWidth / (+img.getAttribute("width") || 1);
         var probe = sc.scrollTop + sc.clientHeight * 0.35;
         if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 4) probe = Infinity;
         tabs.forEach(function (t, i) {
@@ -526,11 +563,12 @@
 
     if (mode !== "desk") { var m = mode; mode = "desk"; setMode(m); }
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; schedule(); }, { threshold: 0.4 })
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) syncLive(cur); schedule(); }, { threshold: 0.4 })
         .observe(box.querySelector(".case__devices"));
     }
     setPlaying(playing);
     mark(0);
+    syncLive(0);
   });
 
   // ---------- Desarrollo Web: copiar el código de un color ----------
