@@ -146,7 +146,8 @@
     // Un solo momento animado al cargar: la selección recorre la columna B
     // escribiendo cada dato en la barra de fórmulas, y vuelve al nombre.
     if (reduceMotion) return;
-    var order = [1, 2, 3, 4, 5, 6, 0];
+    // recorre las filas que haya en la tabla (2, 3, ...) y vuelve a la primera
+    var order = grid.map(function (_, i) { return i; }).slice(1).concat(0);
     var k = 0;
     function next() {
       if (!autoplay) return;
