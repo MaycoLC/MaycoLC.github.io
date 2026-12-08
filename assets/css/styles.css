@@ -1251,3 +1251,17 @@ html.has-modal { overflow: hidden; }
 .device--phone .device__live { inset: 46px 10px 10px; border-radius: 0 0 32px 32px; }
 .device--phone, .device__notch { background: #10170e; }
 @media (max-width: 600px) { .device--browser .device__live { top: 28px; } }
+
+/* ---------- Desarrollo Web: segundo caso (Bordó, sistema de gestión) ---------- */
+.case + .case { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--grid); }
+.case--bordo .device__screen { background: #f4f4f5; }
+.case--bordo .device--phone .device__screen { aspect-ratio: 575 / 1131; background: #fff; }
+.specimens--one { grid-template-columns: minmax(0, 1fr); }
+.specimen--instrument .specimen__aa, .specimen--instrument .specimen__name, .specimen--instrument .specimen__abc { font-family: "Instrument Sans", var(--font); font-weight: 500; }
+.case__tab[hidden] { display: none; }
+.case__about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 40px; align-items: start; }
+.case__stack h4 { margin: 0 0 10px; font-size: 15px; font-weight: 650; color: var(--ink-3); }
+.case__stack ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.case__stack li { padding: 5px 12px; border: 1px solid var(--grid); border-radius: 999px; background: var(--paper); font-size: 14.5px; color: var(--ink-2); }
+.case__ai { margin: 0; color: var(--ink-3); font-size: 15px; line-height: 1.55; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+@media (max-width: 960px) { .case__about { grid-template-columns: 1fr; } }

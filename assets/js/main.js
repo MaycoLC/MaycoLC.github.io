@@ -405,8 +405,12 @@
   // El recorrido va solo de sección en sección; si la persona desplaza la pantalla, toca una sección
   // o pausa, el recorrido se detiene y se puede reanudar con el botón.
   safe("case", function () {
-    var box = document.querySelector("[data-case]");
-    if (!box) return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-case]"), function (box) {
+      try { initCase(box); } catch (err) { if (window.console) console.warn("[case]", err); }
+    });
+  });
+  // Un caso puede tener pestañas que solo existen en una vista (data-only="desk" | "phone").
+  function initCase(box) {
     var tabs = Array.prototype.slice.call(box.querySelectorAll("[data-step]"));
     var caps = Array.prototype.slice.call(box.querySelectorAll("[data-cap]"));
     var playBtn = box.querySelector("[data-play]");
@@ -492,8 +496,18 @@
       }, 0);
     });
 
+    function usable(i) { var o = tabs[i].getAttribute("data-only"); return !o || o === mode; }
+    function renumber() {
+      var n = 0;
+      tabs.forEach(function (t) {
+        var ok = !t.getAttribute("data-only") || t.getAttribute("data-only") === mode;
+        t.hidden = !ok;
+        if (ok) { n++; var s = t.querySelector(".case__num"); if (s) s.textContent = (n < 10 ? "0" : "") + n; }
+      });
+    }
     function go(i, instant) {
       i = (i + tabs.length) % tabs.length;
+      for (var g = 0; g < tabs.length && !usable(i); g++) i = (i + 1) % tabs.length;
       var prevPage = tabs[cur].getAttribute("data-page");
       mark(i);
       var page = tabs[i].getAttribute("data-page");
@@ -525,6 +539,8 @@
     function setMode(m) {
       if (m === mode) return;
       mode = m;
+      renumber();
+      if (!usable(cur)) { cur = 0; mark(0); }
       modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
       Array.prototype.forEach.call(box.querySelectorAll("[data-device]"), function (d) { d.hidden = d.getAttribute("data-device") !== m; });
       showPage(tabs[cur].getAttribute("data-page"));
@@ -573,13 +589,13 @@
     setPlaying(playing);
     mark(0);
     syncLive(0);
-  });
+  }
 
   // ---------- Desarrollo Web: copiar el código de un color ----------
   safe("swatches", function () {
-    var list = document.querySelector(".swatches");
-    if (!list || !navigator.clipboard || !window.isSecureContext) return;
-    var hint = document.querySelector("[data-copyhint]");
+    if (!navigator.clipboard || !window.isSecureContext) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".swatches"), function (list) {
+    var hint = list.parentElement.querySelector("[data-copyhint]");
     if (hint) hint.hidden = false;
     list.addEventListener("click", function (e) {
       var b = e.target.closest(".swatch"); if (!b) return;
@@ -588,6 +604,7 @@
         b.classList.add("is-copied"); code.textContent = list.getAttribute("data-copied");
         setTimeout(function () { b.classList.remove("is-copied"); code.textContent = hex; }, 1400);
       });
+    });
     });
   });
 

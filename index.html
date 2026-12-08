@@ -43,8 +43,8 @@
   <link rel="preload" href="assets/fonts/dongle-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{var t=localStorage.getItem("tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <!-- Solo para la muestra tipográfica de Desarrollo Web (descarga únicamente estas letras) -->
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&amp;family=Fraunces:opsz,wght@9..144,600&amp;display=swap&amp;text=AaBCDEFGHIJbcdefghij0123456789%20FrauncesFigtree" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203e">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Instrument+Sans:wght@500&amp;display=swap&amp;text=AaBCDEFGHIJbcdefghij0123456789%20FrauncesFigtreeInstrumentSans" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208a">
 
   <script type="application/ld+json">
   {
@@ -318,7 +318,7 @@
       <div class="wrap">
         <div class="section__head" data-reveal>
           <h2 id="t-web">Desarrollo Web</h2>
-          <p>Sitios a medida para negocios, de punta a punta: diseño y desarrollo, base de datos, hosting y dominio. Claros para quien los visita y fáciles de actualizar para quien los administra.</p>
+          <p>Sitios y sistemas a medida para negocios, de punta a punta: diseño y desarrollo, base de datos, hosting y dominio. Claros para quien los usa y fáciles de actualizar para quien los administra.</p>
         </div>
 
         <article class="case" data-case data-live="https://inmobiliaria-demo-rose.vercel.app" data-reveal aria-labelledby="t-case-inmo">
@@ -400,6 +400,99 @@
               <a class="btn btn--primary" href="https://inmobiliaria-demo-rose.vercel.app/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18M6.5 6.3h.01M9 6.3h.01"/></svg>VISITAR PROYECTO</a>
               <a class="btn btn--plain" href="#contacto">Quiero un sitio así</a>
             </div>
+          </div>
+        </article>
+
+        <article class="case case--bordo" data-case data-reveal aria-labelledby="t-case-bordo">
+          <header class="case__head">
+            <p class="case__kicker"><span>Sistema de gestión</span><span class="case__sep" aria-hidden="true"></span><span>2026</span><span class="case__badge">Proyecto propio</span></p>
+            <h3 class="case__title" id="t-case-bordo" data-split>Sistema de Gestión Bordó</h3>
+            <p class="case__lead">Plataforma web para comercios, distribuidoras y empresas con varias sucursales: productos, stock en varios depósitos, compras, ventas, clientes, finanzas internas y reportes. Cada empresa habilita los módulos que usa y define sus propios roles. Las capturas muestran una empresa de demostración con datos ficticios.</p>
+          </header>
+
+          <div class="case__stage">
+            <nav class="case__tabs" aria-label="Pantallas del sistema">
+              <button class="case__tab" type="button" data-step="panel" data-page="panel" data-at="0" data-at-m="0" data-path="" aria-current="true"><span class="case__num">01</span><span>Panel</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="inventario" data-page="inventario" data-at="0" data-at-m="0" data-path=""><span class="case__num">02</span><span>Inventario</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="reportes" data-page="reportes" data-at="0" data-at-m="0" data-path="" data-only="desk"><span class="case__num">03</span><span>Reportes</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="finanzas" data-page="finanzas" data-at="0" data-at-m="0" data-path="" data-only="desk"><span class="case__num">04</span><span>Finanzas</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="roles" data-page="roles" data-at="0" data-at-m="0" data-path="" data-only="desk"><span class="case__num">05</span><span>Roles y permisos</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="productos" data-page="productos" data-at="0" data-at-m="0" data-path="" data-only="phone" hidden><span class="case__num">06</span><span>Productos</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="ventas" data-page="ventas" data-at="0" data-at-m="0" data-path="" data-only="phone" hidden><span class="case__num">06</span><span>Ventas</span><i class="case__prog" aria-hidden="true"></i></button>
+              <button class="case__tab" type="button" data-step="movimiento" data-page="movimiento" data-at="0" data-at-m="0" data-path="" data-only="phone" hidden><span class="case__num">06</span><span>Movimientos</span><i class="case__prog" aria-hidden="true"></i></button>
+            </nav>
+            <div class="case__view">
+              <div class="case__controls">
+                <div class="seg" role="group" aria-label="Vista" data-modes>
+                  <button type="button" data-mode="desk" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/></svg><span>Compu</span></button>
+                  <button type="button" data-mode="phone" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Celular</span></button>
+                </div>
+                <button type="button" class="case__play" data-play data-l-pause="Pausar recorrido" data-l-play="Reanudar recorrido" hidden><svg class="ico ico--sm case__icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z" fill="currentColor"/></svg><svg class="ico ico--sm case__icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg><span>Pausar recorrido</span></button>
+              </div>
+              <div class="case__devices">
+                <div class="device device--browser" data-device="desk">
+                  <div class="device__bar" aria-hidden="true"><i></i><i></i><i></i><span class="device__url">Bordó · Sistema de gestión</span></div>
+                  <div class="device__screen" data-page="panel" tabindex="0" aria-label="Panel con indicadores de ventas, pedidos, valor del inventario y alertas de stock, y gráficos de ventas y stock."><img src="assets/img/web/bordo-panel.jpg" alt="Panel con indicadores de ventas, pedidos, valor del inventario y alertas de stock, y gráficos de ventas y stock." width="1600" height="1000" decoding="async"></div>
+                  <div class="device__screen" data-page="inventario" tabindex="0" aria-label="Tabla de stock por producto con columnas en stock, reservado, disponible, en tránsito y valor." hidden><img src="assets/img/web/bordo-inventario.jpg" alt="Tabla de stock por producto con columnas en stock, reservado, disponible, en tránsito y valor." width="1600" height="1000" loading="lazy" decoding="async"></div>
+                  <div class="device__screen" data-page="reportes" tabindex="0" aria-label="Reporte de ventas con ventas netas, pedidos entregados, ticket promedio, margen bruto y un gráfico por día." hidden><img src="assets/img/web/bordo-reportes.jpg" alt="Reporte de ventas con ventas netas, pedidos entregados, ticket promedio, margen bruto y un gráfico por día." width="1600" height="1000" loading="lazy" decoding="async"></div>
+                  <div class="device__screen" data-page="finanzas" tabindex="0" aria-label="Pantalla de finanzas con totales del período y columnas de ingresos y egresos por mes." hidden><img src="assets/img/web/bordo-finanzas.jpg" alt="Pantalla de finanzas con totales del período y columnas de ingresos y egresos por mes." width="1600" height="1000" loading="lazy" decoding="async"></div>
+                  <div class="device__screen" data-page="roles" tabindex="0" aria-label="Pantalla de roles con los siete roles por defecto y los permisos del Administrador agrupados por módulo." hidden><img src="assets/img/web/bordo-roles.jpg" alt="Pantalla de roles con los siete roles por defecto y los permisos del Administrador agrupados por módulo." width="1600" height="1000" loading="lazy" decoding="async"></div>
+                </div>
+                <div class="device device--phone" data-device="phone" hidden>
+                  <span class="device__notch" aria-hidden="true"></span>
+                  <div class="device__screen" data-page="panel" tabindex="0" aria-label="Panel con indicadores de ventas, pedidos, valor del inventario y alertas de stock, y gráficos de ventas y stock."><img src="assets/img/web/bordo-m-panel.jpg" alt="Panel con indicadores de ventas, pedidos, valor del inventario y alertas de stock, y gráficos de ventas y stock." width="575" height="1131" loading="lazy" decoding="async"></div>
+                  <div class="device__screen" data-page="inventario" tabindex="0" aria-label="Tabla de stock por producto con columnas en stock, reservado, disponible, en tránsito y valor." hidden><img src="assets/img/web/bordo-m-inventario.jpg" alt="Tabla de stock por producto con columnas en stock, reservado, disponible, en tránsito y valor." width="575" height="1131" loading="lazy" decoding="async"></div>
+                  <div class="device__screen" data-page="productos" tabindex="0" aria-label="Listado de productos en el celular con buscador y filtros." hidden><img src="assets/img/web/bordo-m-productos.jpg" alt="Listado de productos en el celular con buscador y filtros." width="575" height="1131" loading="lazy" decoding="async"></div>
+                  <div class="device__screen" data-page="ventas" tabindex="0" aria-label="Pedidos y presupuestos en el celular, con filtros por estado, depósito y fechas." hidden><img src="assets/img/web/bordo-m-ventas.jpg" alt="Pedidos y presupuestos en el celular, con filtros por estado, depósito y fechas." width="575" height="1131" loading="lazy" decoding="async"></div>
+                  <div class="device__screen" data-page="movimiento" tabindex="0" aria-label="Formulario para registrar un movimiento de stock en el celular, con el tipo de movimiento." hidden><img src="assets/img/web/bordo-m-movimiento.jpg" alt="Formulario para registrar un movimiento de stock en el celular, con el tipo de movimiento." width="575" height="1131" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+              <p class="case__cap" data-cap="panel"><strong>Panel.</strong> Indicadores de ventas, pedidos, valor del inventario y alertas de stock, con gráficos de los últimos 30 días.</p>
+              <p class="case__cap" data-cap="inventario" hidden><strong>Inventario.</strong> Stock por producto y depósito: lo que hay, lo reservado por pedidos, lo disponible y lo que viaja en una transferencia.</p>
+              <p class="case__cap" data-cap="reportes" hidden><strong>Reportes.</strong> Ventas netas y margen por período, calculados en la base de datos según los permisos de quien consulta.</p>
+              <p class="case__cap" data-cap="finanzas" hidden><strong>Finanzas.</strong> Ingresos y egresos internos de los últimos 12 meses. El mes en curso se marca aparte para no compararlo con meses completos.</p>
+              <p class="case__cap" data-cap="roles" hidden><strong>Roles y permisos.</strong> Cada empresa edita sus roles, y la base de datos impide que alguien otorgue permisos que no tiene.</p>
+              <p class="case__cap" data-cap="productos" hidden><strong>Productos.</strong> Catálogo con buscador por nombre, SKU o código de barras y filtros por categoría, marca y estado.</p>
+              <p class="case__cap" data-cap="ventas" hidden><strong>Ventas.</strong> Pedidos y presupuestos: un presupuesto confirmado reserva stock y cada entrega lo descuenta.</p>
+              <p class="case__cap" data-cap="movimiento" hidden><strong>Movimientos.</strong> Toda variación de stock queda registrada con usuario, fecha y motivo. Los saldos nunca se editan a mano.</p>
+            </div>
+          </div>
+
+          <div class="ident">
+            <div class="ident__head">
+              <h4>Identidad visual</h4>
+              <p>Negro, blanco y un solo color de acento, el bordó, para que los datos sean lo que más se vea.</p>
+            </div>
+            <ul class="swatches" data-copied="Copiado">
+              <li><button type="button" class="swatch" data-copy="#800020" style="--c:#800020"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Bordó</span><code>#800020</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#5B1025" style="--c:#5B1025"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Bordó oscuro</span><code>#5B1025</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#101010" style="--c:#101010"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Negro</span><code>#101010</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#27272A" style="--c:#27272A"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Grafito</span><code>#27272A</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#F4F4F5" style="--c:#F4F4F5"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Niebla</span><code>#F4F4F5</code></button></li>
+              <li><button type="button" class="swatch" data-copy="#FFFFFF" style="--c:#FFFFFF"><span class="swatch__chip" aria-hidden="true"></span><span class="swatch__name">Blanco</span><code>#FFFFFF</code></button></li>
+            </ul>
+            <p class="ident__hint" data-copyhint hidden>Tocá un color para copiar su código.</p>
+            <div class="specimens specimens--one">
+              <div class="specimen specimen--instrument"><span class="specimen__aa" aria-hidden="true">Aa</span><div><p class="specimen__name">Instrument Sans</p><p class="specimen__use">Títulos y textos</p><p class="specimen__abc" aria-hidden="true">ABCDEFGHIJ abcdefghij 0123456789</p></div></div>
+            </div>
+          </div>
+
+          <div class="case__foot">
+            <ul class="case__features" aria-label="Qué incluye">
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Seguridad en la base de datos:</strong> cada tabla tiene Row Level Security y los permisos se validan en el servidor.</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8"/></svg><span><strong>Stock que no se descuadra:</strong> 20 salidas simultáneas sobre 10 unidades dieron 10 registradas y 10 rechazadas.</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="10" height="17" rx="1.5"/><path d="M14 9.5h5a1 1 0 0 1 1 1v10H14M7.5 7.5h3M7.5 11h3M7.5 14.5h3"/></svg><span><strong>Multiempresa:</strong> cada empresa ve solo sus datos, con sus propios módulos y roles.</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8 12.2 2.8 2.8L16.5 9"/></svg><span><strong>Probado:</strong> 192 pruebas automáticas y pruebas en un entorno de prueba con cuentas reales.</span></li>
+            </ul>
+            <div class="case__actions">
+              <a class="btn btn--primary" href="https://github.com/MaycoLC/bordo-gestion" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>CÓDIGO EN GITHUB</a>
+              <a class="btn btn--plain" href="#contacto">Quiero un sistema así</a>
+            </div>
+          </div>
+
+          <div class="case__about">
+            <div class="case__stack"><h4>Hecho con</h4><ul><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare Workers</li><li>Vitest</li></ul></div>
+            <p class="case__ai">Desarrollado con apoyo de inteligencia artificial (Claude Code) para escribir código y pruebas. El alcance, las tecnologías, las reglas de seguridad y la infraestructura los definí yo, y probé el sistema con cuentas reales.</p>
           </div>
         </article>
       </div>
@@ -586,6 +679,6 @@
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=20261203e"></script>
+  <script defer src="assets/js/main.js?v=20261208a"></script>
 </body>
 </html>
